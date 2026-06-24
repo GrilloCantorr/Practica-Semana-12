@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Asignación</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+        h1 { text-align: center; color: #2c3e50; }
+        button { background: #e67e22; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; width: 100%; font-size: 16px; }
+        button:hover { background: #d35400; }
+        .error-msg { color: #e74c3c; border: 1px solid #e74c3c; padding: 10px; margin-bottom: 15px; background-color: #fadbd8; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Asignar Estudiante a Docente</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Mostrar errores de validación cruzada del método clean() -->
+        {% if form.non_field_errors %}
+            <div class="error-msg">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+        
+        <button type="submit">Crear Asignación</button>
+    </form>
+</body>
+</html>
